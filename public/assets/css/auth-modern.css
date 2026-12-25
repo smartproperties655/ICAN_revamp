@@ -1,0 +1,163 @@
+/* ============================================================
+   Modern Auth Pages — crystal glass card on an icy backdrop
+   (same palette as admin-glass.css)
+   ============================================================ */
+
+#auth {
+  min-height: 100vh;
+  background:
+    radial-gradient(48rem 38rem at 6% 4%, rgba(56, 182, 232, 0.50), transparent 70%),
+    radial-gradient(52rem 42rem at 100% 0%, rgba(150, 196, 246, 0.65), transparent 70%),
+    radial-gradient(50rem 40rem at 88% 100%, rgba(70, 120, 205, 0.36), transparent 70%),
+    radial-gradient(44rem 36rem at 22% 100%, rgba(132, 222, 232, 0.50), transparent 70%),
+    linear-gradient(160deg, #eef5fc 0%, #e0ebf7 100%);
+}
+
+.auth-modern-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+.auth-modern-card {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.52) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 4px rgba(18, 40, 90, 0.05),
+    0 30px 60px -18px rgba(18, 40, 90, 0.30);
+  padding: 48px 40px;
+}
+
+.auth-modern-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.auth-modern-logo img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+}
+
+.auth-modern-card .auth-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #0f1b3d;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.auth-modern-subtitle {
+  text-align: center;
+  color: #5a6884;
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+}
+
+.auth-modern-card .form-group {
+  margin-bottom: 18px;
+}
+
+/* ── Icon + input, via Bootstrap's native input-group ─────────── */
+.auth-modern-input-group .input-group-text {
+  background: rgba(214, 231, 246, 0.6) !important;
+  border: 1px solid rgba(110, 140, 180, 0.4) !important;
+  border-right: 0 !important;
+  border-radius: 12px 0 0 12px !important;
+  color: #0679ad;
+  padding: 0 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.auth-modern-input-group .input-group-text i {
+  font-size: 1.1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+}
+
+.auth-modern-input-group .form-control {
+  border: 1px solid rgba(110, 140, 180, 0.4) !important;
+  border-left: 0 !important;
+  border-radius: 0 12px 12px 0 !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+  color: #0f1b3d !important;
+  padding: 12px 16px !important;
+  font-size: 0.95rem;
+  height: auto;
+  box-shadow: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.auth-modern-input-group:focus-within .input-group-text,
+.auth-modern-input-group:focus-within .form-control {
+  border-color: #0679ad !important;
+}
+
+.auth-modern-input-group:focus-within {
+  box-shadow: 0 0 0 4px rgba(8, 149, 211, 0.16);
+  border-radius: 12px;
+}
+
+.auth-modern-input-group .form-control:focus {
+  box-shadow: none !important;
+}
+
+/* Neutralize Chrome/Edge's autofill background so it doesn't clash
+   with the custom white input */
+.auth-modern-input-group .form-control:-webkit-autofill,
+.auth-modern-input-group .form-control:-webkit-autofill:hover,
+.auth-modern-input-group .form-control:-webkit-autofill:focus {
+  -webkit-text-fill-color: #111827;
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+  box-shadow: 0 0 0 1000px #fff inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.auth-modern-card .btn-primary {
+  background: linear-gradient(135deg, #0a86bd 0%, #14507f 55%, #12105f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px !important;
+  padding: 12px 20px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.auth-modern-card .btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(15, 13, 107, 0.28);
+}
+
+.auth-modern-card .alert {
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.auth-modern-footer {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 0.88rem;
+  color: #6b7280;
+}
+
+.auth-modern-footer a {
+  color: #0f0d6b;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-modern-footer a:hover {
+  text-decoration: underline;
+}

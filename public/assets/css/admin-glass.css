@@ -1,0 +1,637 @@
+/* ============================================================
+   Admin Panel — Crystal Glass theme
+   Loaded after admin-modern.css: that file owns layout and sizing,
+   this one owns surfaces, colour and depth. Remove the <link> in
+   layouts/header.blade.php to go back to the flat look.
+
+   Only surfaces that content scrolls behind (navbar, sidebar, menus)
+   use backdrop-filter. Cards sit on the smooth backdrop, where a blur
+   would be invisible but still cost paint time on long tables.
+   ============================================================ */
+
+:root {
+  --sidebar-width: 252px;
+  --glass-gap: 14px;
+
+  --navy: #12105f;
+  --accent: #0679ad;
+  --accent-hover: #05648f;
+  --accent-light: rgba(8, 149, 211, 0.12);
+  --accent-gradient: linear-gradient(135deg, #0a86bd 0%, #14507f 55%, #12105f 100%);
+
+  --text-dark: #0f1b3d;
+  --text-body: #33415f;
+  --text-muted: #5a6884;
+  --text-label: #43506d;
+
+  --border: rgba(120, 150, 190, 0.28);
+  --border-light: rgba(120, 150, 190, 0.18);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --glass-fill: linear-gradient(140deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.52) 100%);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(18, 40, 90, 0.05),
+    0 14px 36px -12px rgba(18, 40, 90, 0.18);
+  --glass-blur: blur(20px) saturate(170%);
+
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+/* ── Backdrop ───────────────────────────────────────────────── */
+body {
+  background: #e6eff8 !important;
+}
+
+/* Fixed layer rather than background-attachment, which iOS ignores */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(48rem 38rem at 6% 4%, rgba(56, 182, 232, 0.42), transparent 70%),
+    radial-gradient(52rem 42rem at 100% 0%, rgba(150, 196, 246, 0.60), transparent 70%),
+    radial-gradient(50rem 40rem at 88% 100%, rgba(70, 120, 205, 0.30), transparent 70%),
+    radial-gradient(44rem 36rem at 22% 100%, rgba(132, 222, 232, 0.42), transparent 70%),
+    linear-gradient(160deg, #eef5fc 0%, #e0ebf7 100%);
+}
+
+#main,
+#main-content {
+  background: transparent !important;
+}
+
+/* ── Glass surfaces ─────────────────────────────────────────── */
+.card,
+#sidebar .sidebar-wrapper,
+#main .navbar-top {
+  background: var(--glass-fill) !important;
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+#sidebar .sidebar-wrapper,
+#main .navbar-top,
+.dropdown-menu {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* ── Sidebar — floating panel ───────────────────────────────── */
+#sidebar {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+#sidebar .sidebar-wrapper {
+  top: var(--glass-gap);
+  bottom: auto;
+  height: calc(100vh - var(--glass-gap) * 2);
+  width: calc(var(--sidebar-width) - var(--glass-gap)) !important;
+  margin-left: var(--glass-gap);
+  border-radius: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(90, 120, 165, 0.35) transparent;
+}
+
+#sidebar .sidebar-header {
+  padding: 18px 20px 14px !important;
+  border-bottom: 1px solid var(--border-light) !important;
+  margin-bottom: 10px !important;
+}
+
+#sidebar .sidebar-header .logo img {
+  height: 34px !important;
+}
+
+#sidebar .menu {
+  padding: 0 10px 14px !important;
+  margin: 0 !important;
+}
+
+#sidebar .menu .sidebar-title {
+  color: var(--text-muted) !important;
+  padding: 16px 10px 6px !important;
+}
+
+#sidebar .sidebar-item {
+  margin: 0 0 3px !important;
+}
+
+#sidebar .sidebar-item .sidebar-link,
+#sidebar .submenu-item > .sidebar-link {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 6px 8px !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  color: var(--text-body) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s !important;
+}
+
+/* Icon tile. Config menus wrap the <i> in .menu-icon, so only the
+   outer element is drawn as a tile. */
+#sidebar .menu li .sidebar-link > i,
+#sidebar .menu li .sidebar-link > .menu-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  width: 32px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(196, 226, 244, 0.65)) !important;
+  box-shadow: 0 2px 6px rgba(18, 60, 110, 0.10) !important;
+  color: var(--accent) !important;
+  font-size: 15px !important;
+}
+
+#sidebar .menu li .sidebar-link > .menu-icon i {
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  color: inherit !important;
+  font-size: inherit !important;
+}
+
+#sidebar .sidebar-item:hover > .sidebar-link,
+#sidebar .submenu-item:hover > .sidebar-link {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border-color: var(--glass-edge) !important;
+  color: var(--text-dark) !important;
+}
+
+#sidebar .sidebar-item.active > .sidebar-link,
+#sidebar .submenu-item.active > .sidebar-link {
+  background: var(--accent-gradient) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 18px -8px rgba(18, 60, 120, 0.6) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+#sidebar .menu li.sidebar-item.active > .sidebar-link > i,
+#sidebar .menu li.sidebar-item.active > .sidebar-link > .menu-icon,
+#sidebar .menu li.submenu-item.active > .sidebar-link > .menu-icon {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+
+#sidebar .submenu-item > a:not(.sidebar-link) {
+  padding: 7px 12px 7px 52px !important;
+  border-radius: 10px !important;
+  color: var(--text-label) !important;
+}
+
+#sidebar .submenu-item:hover > a:not(.sidebar-link),
+#sidebar .submenu-item.active > a:not(.sidebar-link) {
+  background: rgba(255, 255, 255, 0.6) !important;
+  color: var(--accent) !important;
+}
+
+#sidebar .sidebar-item.has-sub > .sidebar-link::after {
+  color: var(--text-muted) !important;
+}
+
+#sidebar .sidebar-item.has-sub.active > .sidebar-link::after {
+  color: #fff !important;
+}
+
+/* ── Top navbar — floating bar ──────────────────────────────── */
+#main .navbar-top {
+  top: var(--glass-gap) !important;
+  height: 62px !important;
+  margin: var(--glass-gap) var(--glass-gap) 0 !important;
+  width: auto !important;
+  padding: 0 14px !important;
+  border-radius: 20px !important;
+}
+
+#main .navbar-top .burger-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  transition: background-color 0.18s;
+}
+
+#main .navbar-top .burger-btn:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+#main .navbar-top .burger-btn i {
+  display: inline-flex;
+  line-height: 1;
+}
+
+#main .navbar-top .avatar img {
+  border: 2px solid #fff !important;
+  box-shadow: 0 3px 10px rgba(18, 60, 120, 0.22);
+}
+
+/* ── Content ────────────────────────────────────────────────── */
+#main-content {
+  padding: 28px 24px !important;
+}
+
+.page-heading h3 {
+  font-size: 22px !important;
+  letter-spacing: -0.02em;
+}
+
+.page-heading h4,
+.card h4,
+.card h5,
+.card h6 {
+  color: var(--text-dark) !important;
+}
+
+.card {
+  border-radius: 20px !important;
+}
+
+.card-header {
+  background: rgba(255, 255, 255, 0.35) !important;
+}
+
+.page-heading .page-title {
+  margin-bottom: 18px !important;
+}
+
+/* Keeps the "create" button level with the title after the gap above */
+.page-heading .section > div.d-flex {
+  margin-top: -60px !important;
+  margin-bottom: 20px !important;
+}
+
+/* Dashboard greeting */
+.glass-hero {
+  position: relative;
+}
+
+.glass-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(22rem 16rem at 100% 0%, rgba(56, 182, 232, 0.30), transparent 70%),
+    linear-gradient(115deg, transparent 62%, rgba(255, 255, 255, 0.55) 62.2%, rgba(255, 255, 255, 0.08) 78%, transparent 78.2%);
+}
+
+.glass-hero .card-body {
+  position: relative;
+  z-index: 1;
+  padding: 36px 34px !important;
+}
+
+.glass-hero h4 {
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em;
+  margin-bottom: 6px;
+}
+
+.glass-hero p {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 0;
+}
+
+/* Dashboard stats */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.stat-tile {
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin: 0 !important;
+  padding: 20px !important;
+  text-decoration: none !important;
+  transition: border-color 0.18s, transform 0.18s;
+}
+
+.stat-tile:hover {
+  border-color: rgba(6, 121, 173, 0.45) !important;
+  transform: translateY(-2px);
+}
+
+.stat-tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.stat-label {
+  grid-area: 1 / 1;
+  color: var(--text-label);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.stat-icon {
+  grid-area: 1 / 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(196, 226, 244, 0.65));
+  color: var(--accent);
+  font-size: 17px;
+}
+
+.stat-icon i {
+  display: inline-flex;
+  line-height: 1;
+}
+
+.stat-value {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  color: var(--text-dark);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.stat-detail {
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.card-header a {
+  color: var(--accent);
+  font-size: 12.5px;
+}
+
+.dash-list {
+  margin: 0;
+  padding: 6px 22px;
+  list-style: none;
+}
+
+.dash-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.dash-list li:last-child {
+  border-bottom: 0;
+}
+
+.dash-list li > div {
+  min-width: 0;
+}
+
+.dash-list li > div a {
+  display: block;
+  overflow: hidden;
+  color: var(--text-dark);
+  font-size: 14px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-list li > div a:hover {
+  color: var(--accent);
+}
+
+.dash-list small,
+.dash-list .dash-empty,
+.dash-date {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.dash-date {
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--accent-gradient) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 18px -8px rgba(18, 60, 120, 0.6) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--accent-gradient) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  filter: brightness(1.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 12px 22px -8px rgba(18, 60, 120, 0.65) !important;
+}
+
+.btn-outline-primary:not(:hover),
+.btn-outline-success:not(:hover),
+.btn-outline-danger:not(:hover) {
+  background: rgba(255, 255, 255, 0.6) !important;
+}
+
+.btn-outline-primary:not(:hover) { border-color: rgba(6, 121, 173, 0.35) !important; }
+.btn-outline-success:not(:hover) { color: #047857 !important; border-color: rgba(4, 120, 87, 0.35) !important; }
+.btn-outline-danger:not(:hover)  { color: #c81e1e !important; border-color: rgba(200, 30, 30, 0.35) !important; }
+
+.btn:focus-visible,
+.page-link:focus-visible,
+#sidebar a:focus-visible,
+#main .navbar-top a:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+}
+
+/* ── Forms ──────────────────────────────────────────────────── */
+/* background-color, not the shorthand: the shorthand in admin-modern.css
+   wipes the select arrow, so it is restored here. */
+.form-control,
+.form-select,
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(110, 140, 180, 0.4) !important;
+  color: var(--text-dark) !important;
+}
+
+.form-select:not([multiple]):not([size]),
+.dataTables_wrapper .dataTables_length select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%2343506d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m2 5 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 12px !important;
+  padding-right: 34px !important;
+}
+
+.form-control::placeholder {
+  color: #66748f !important;
+}
+
+.form-control:focus,
+.form-select:focus,
+.dataTables_wrapper .dataTables_filter input:focus {
+  background-color: #fff !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 4px rgba(8, 149, 211, 0.16) !important;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: #ef4444 !important;
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+  background-color: rgba(225, 234, 245, 0.6) !important;
+}
+
+.form-check-input:checked {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+/* Nested panels such as the universal page repeater rows */
+.card .bg-light {
+  background-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.card .border:not(.border-danger) {
+  border-color: var(--border) !important;
+}
+
+/* ── Tables ─────────────────────────────────────────────────── */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  background: transparent !important;
+}
+
+/* Bootstrap paints stripes with an inset shadow, not a background */
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-accent-bg: rgba(214, 231, 246, 0.28) !important;
+  box-shadow: inset 0 0 0 9999px rgba(214, 231, 246, 0.28) !important;
+}
+
+.table thead tr th {
+  background-color: rgba(214, 231, 246, 0.55) !important;
+  color: var(--text-label) !important;
+}
+
+.table thead tr th:first-child { border-radius: 12px 0 0 12px; }
+.table thead tr th:last-child  { border-radius: 0 12px 12px 0; }
+
+.table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* ── Alerts ─────────────────────────────────────────────────── */
+.alert {
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--glass-shadow);
+}
+
+.alert-success { background: rgba(220, 250, 235, 0.85) !important; }
+.alert-danger  { background: rgba(254, 232, 232, 0.88) !important; }
+.alert-warning { background: rgba(255, 246, 218, 0.88) !important; }
+.alert-info    { background: rgba(224, 238, 255, 0.88) !important; }
+
+.alert .alert-heading {
+  color: inherit !important;
+}
+
+/* ── Pagination and menus ───────────────────────────────────── */
+.page-link {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-radius: 10px !important;
+}
+
+.page-item.active .page-link {
+  background: var(--accent-gradient) !important;
+  border-color: transparent !important;
+}
+
+.dropdown-menu {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border: 1px solid var(--glass-edge) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 44px -12px rgba(18, 40, 90, 0.28) !important;
+}
+
+.dropdown-item {
+  border-radius: 10px !important;
+}
+
+/* ── Smaller screens: sidebar slides over the page ──────────── */
+@media (max-width: 1199px) {
+  #sidebar.active ~ #main {
+    margin-left: 0 !important;
+  }
+
+  #sidebar .sidebar-wrapper {
+    background: rgba(244, 249, 254, 0.9) !important;
+  }
+
+  #main-content {
+    padding: 22px 14px !important;
+  }
+}
+
+/* The "create" button is pulled up beside the title by admin-modern.css;
+   there is no room for that once the title row stacks. */
+@media (max-width: 767px) {
+  .page-heading .section > div.d-flex {
+    margin-top: 14px !important;
+  }
+}
+
+/* ── Accessibility fallbacks ────────────────────────────────── */
+@media (prefers-reduced-transparency: reduce) {
+  .card,
+  .dropdown-menu,
+  #sidebar .sidebar-wrapper,
+  #main .navbar-top {
+    background: #fff !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sidebar .sidebar-wrapper,
+  #sidebar ~ #main,
+  .btn {
+    transition: none !important;
+  }
+}
