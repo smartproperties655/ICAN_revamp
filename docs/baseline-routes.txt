@@ -1,0 +1,145 @@
+﻿ GET|HEAD        / ................................................................................. Frontend\HomeController@index
+  GET|HEAD        admin ....................................................................................... DashboardController
+  GET|HEAD        admin/announcement-categories .............. announcement-categories.index › AnnouncementCategoryController@index
+  POST            admin/announcement-categories .............. announcement-categories.store › AnnouncementCategoryController@store
+  GET|HEAD        admin/announcement-categories/create ..... announcement-categories.create › AnnouncementCategoryController@create
+  GET|HEAD        admin/announcement-categories/{announcement_category} announcement-categories.show › AnnouncementCategoryControl…
+  PUT|PATCH       admin/announcement-categories/{announcement_category} announcement-categories.update › AnnouncementCategoryContr…
+  DELETE          admin/announcement-categories/{announcement_category} announcement-categories.destroy › AnnouncementCategoryCont…
+  GET|HEAD        admin/announcement-categories/{announcement_category}/edit announcement-categories.edit › AnnouncementCategoryCo…
+  GET|HEAD        admin/announcements .......................................... announcements.index › AnnouncementController@index
+  POST            admin/announcements .......................................... announcements.store › AnnouncementController@store
+  GET|HEAD        admin/announcements/create ................................. announcements.create › AnnouncementController@create
+  GET|HEAD        admin/announcements/{announcement} ............................. announcements.show › AnnouncementController@show
+  PUT|PATCH       admin/announcements/{announcement} ......................... announcements.update › AnnouncementController@update
+  DELETE          admin/announcements/{announcement} ....................... announcements.destroy › AnnouncementController@destroy
+  GET|HEAD        admin/announcements/{announcement}/edit ........................ announcements.edit › AnnouncementController@edit
+  GET|HEAD        admin/blog-categories ...................................... blog-categories.index › BlogCategoryController@index
+  POST            admin/blog-categories ...................................... blog-categories.store › BlogCategoryController@store
+  GET|HEAD        admin/blog-categories/create ............................. blog-categories.create › BlogCategoryController@create
+  GET|HEAD        admin/blog-categories/{blog_category} ........................ blog-categories.show › BlogCategoryController@show
+  PUT|PATCH       admin/blog-categories/{blog_category} .................... blog-categories.update › BlogCategoryController@update
+  DELETE          admin/blog-categories/{blog_category} .................. blog-categories.destroy › BlogCategoryController@destroy
+  GET|HEAD        admin/blog-categories/{blog_category}/edit ................... blog-categories.edit › BlogCategoryController@edit
+  GET|HEAD        admin/blog/{slug} ............................................... blog.show › Frontend\HomeController@single_blog
+  GET|HEAD        admin/blogs .................................................................. blogs.index › BlogController@index
+  POST            admin/blogs .................................................................. blogs.store › BlogController@store
+  GET|HEAD        admin/blogs/create ......................................................... blogs.create › BlogController@create
+  POST            admin/blogs/upload-image ........................................ blogs.upload-image › BlogController@uploadImage
+  GET|HEAD        admin/blogs/{blog} ............................................................. blogs.show › BlogController@show
+  PUT|PATCH       admin/blogs/{blog} ......................................................... blogs.update › BlogController@update
+  DELETE          admin/blogs/{blog} ....................................................... blogs.destroy › BlogController@destroy
+  GET|HEAD        admin/blogs/{blog}/edit ........................................................ blogs.edit › BlogController@edit
+  GET|HEAD        admin/dashboard ................................................................. dashboard › DashboardController
+  GET|HEAD        admin/event-categories ................................... event-categories.index › EventCategoryController@index
+  POST            admin/event-categories ................................... event-categories.store › EventCategoryController@store
+  GET|HEAD        admin/event-categories/create .......................... event-categories.create › EventCategoryController@create
+  GET|HEAD        admin/event-categories/{event_category} .................... event-categories.show › EventCategoryController@show
+  PUT|PATCH       admin/event-categories/{event_category} ................ event-categories.update › EventCategoryController@update
+  DELETE          admin/event-categories/{event_category} .............. event-categories.destroy › EventCategoryController@destroy
+  GET|HEAD        admin/event-categories/{event_category}/edit ............... event-categories.edit › EventCategoryController@edit
+  GET|HEAD        admin/events ............................................................... events.index › EventController@index
+  POST            admin/events ............................................................... events.store › EventController@store
+  GET|HEAD        admin/events/create ...................................................... events.create › EventController@create
+  GET|HEAD        admin/events/{event} ......................................................... events.show › EventController@show
+  PUT|PATCH       admin/events/{event} ..................................................... events.update › EventController@update
+  DELETE          admin/events/{event} ................................................... events.destroy › EventController@destroy
+  GET|HEAD        admin/events/{event}/edit .................................................... events.edit › EventController@edit
+  GET|HEAD        admin/galleries ....................................................... galleries.index › GalleryController@index
+  POST            admin/galleries ....................................................... galleries.store › GalleryController@store
+  GET|HEAD        admin/galleries/create .............................................. galleries.create › GalleryController@create
+  GET|HEAD        admin/galleries/{gallery} ............................................... galleries.show › GalleryController@show
+  PUT|PATCH       admin/galleries/{gallery} ........................................... galleries.update › GalleryController@update
+  DELETE          admin/galleries/{gallery} ......................................... galleries.destroy › GalleryController@destroy
+  GET|HEAD        admin/galleries/{gallery}/edit .......................................... galleries.edit › GalleryController@edit
+  GET|HEAD        admin/partners ......................................................... partners.index › PartnerController@index
+  POST            admin/partners ......................................................... partners.store › PartnerController@store
+  GET|HEAD        admin/partners/create ................................................ partners.create › PartnerController@create
+  GET|HEAD        admin/partners/{partner} ................................................. partners.show › PartnerController@show
+  PUT|PATCH       admin/partners/{partner} ............................................. partners.update › PartnerController@update
+  DELETE          admin/partners/{partner} ........................................... partners.destroy › PartnerController@destroy
+  GET|HEAD        admin/partners/{partner}/edit ............................................ partners.edit › PartnerController@edit
+  GET|HEAD        admin/profile ....................................................................... profile › ProfileController
+  GET|HEAD        admin/roles ..................................................... roles.index › RoleAndPermissionController@index
+  POST            admin/roles ..................................................... roles.store › RoleAndPermissionController@store
+  GET|HEAD        admin/roles/create ............................................ roles.create › RoleAndPermissionController@create
+  POST            admin/roles/grant-access ............................ roles.grantAccess › RoleAndPermissionController@grantAccess
+  POST            admin/roles/remove-access ......................... roles.removeAccess › RoleAndPermissionController@removeAccess
+  GET|HEAD        admin/roles/{id}/menus ....................................... roles.menus › RoleAndPermissionController@roleMenu
+  GET|HEAD        admin/roles/{role} ................................................ roles.show › RoleAndPermissionController@show
+  PUT|PATCH       admin/roles/{role} ............................................ roles.update › RoleAndPermissionController@update
+  DELETE          admin/roles/{role} .......................................... roles.destroy › RoleAndPermissionController@destroy
+  GET|HEAD        admin/roles/{role}/edit ........................................... roles.edit › RoleAndPermissionController@edit
+  GET|HEAD        admin/settings/menus ................................................... settings.menus › SettingController@index
+  GET|HEAD        admin/settings/menus/create .................................... settings.menus.create › SettingController@create
+  POST            admin/settings/menus/store ....................................... settings.menus.store › SettingController@store
+  PUT             admin/settings/menus/{id} ...................................... settings.menus.update › SettingController@update
+  DELETE          admin/settings/menus/{id} .................................... settings.menus.destroy › SettingController@destroy
+  GET|HEAD        admin/settings/menus/{id}/edit ..................................... settings.menus.edit › SettingController@edit
+  GET|HEAD        admin/settings/menus/{id}/sub-menu ........................... settings.menus.subMenu › SettingController@subMenu
+  POST            admin/settings/menus/{id}/visibility ............. settings.menus.visibility › SettingController@updateVisibility
+  GET|HEAD        admin/settings/permissions ........................ permissions.index › RoleAndPermissionController@getPermission
+  POST            admin/settings/permissions ...................... permissions.store › RoleAndPermissionController@storePermission
+  GET|HEAD        admin/settings/permissions/create ............. permissions.create › RoleAndPermissionController@createPermission
+  PUT             admin/settings/permissions/{id} ............... permissions.update › RoleAndPermissionController@updatePermission
+  DELETE          admin/settings/permissions/{id} ............. permissions.destroy › RoleAndPermissionController@destroyPermission
+  GET|HEAD        admin/settings/permissions/{id}/edit .............. permissions.edit › RoleAndPermissionController@editPermission
+  POST            admin/settings/sub-menu ............................ settings.menus.storeSubMenu › SettingController@storeSubMenu
+  PUT             admin/settings/sub-menu/{id} ..................... settings.menus.updateSubMenu › SettingController@updateSubMenu
+  GET|HEAD        admin/tests ......................................................................................... tests.index
+  GET|HEAD        admin/universal-pages ..................................... universal-pages.index › UniversalPageController@index
+  POST            admin/universal-pages ..................................... universal-pages.store › UniversalPageController@store
+  GET|HEAD        admin/universal-pages/create ............................ universal-pages.create › UniversalPageController@create
+  POST            admin/universal-pages/upload-image ........... universal-pages.upload-image › UniversalPageController@uploadImage
+  GET|HEAD        admin/universal-pages/{universal_page} ...................... universal-pages.show › UniversalPageController@show
+  PUT|PATCH       admin/universal-pages/{universal_page} .................. universal-pages.update › UniversalPageController@update
+  DELETE          admin/universal-pages/{universal_page} ................ universal-pages.destroy › UniversalPageController@destroy
+  GET|HEAD        admin/universal-pages/{universal_page}/edit ................. universal-pages.edit › UniversalPageController@edit
+  GET|HEAD        admin/users .................................................................. users.index › UserController@index
+  POST            admin/users .................................................................. users.store › UserController@store
+  GET|HEAD        admin/users/create ......................................................... users.create › UserController@create
+  GET|HEAD        admin/users/{user} ............................................................. users.show › UserController@show
+  PUT|PATCH       admin/users/{user} ......................................................... users.update › UserController@update
+  DELETE          admin/users/{user} ....................................................... users.destroy › UserController@destroy
+  GET|HEAD        admin/users/{user}/edit ........................................................ users.edit › UserController@edit
+  GET|HEAD        admission ..................................................................... Frontend\HomeController@admission
+  GET|HEAD        announcements .............................. announcements.frontend.index › Frontend\AnnouncementController@index
+  POST            api-generators .................................................. EvdigiIna\Generator › GeneratorController@store
+  GET|HEAD        api-generators/create ....................................... EvdigiIna\Generator › GeneratorController@apiCreate
+  GET|HEAD        blog/{slug} ..................................................... blog.show › Frontend\HomeController@single_blog
+  GET|HEAD        blogs ................................................................. blogs › Frontend\HomeController@all_blogs
+  GET|HEAD        clear-cache ..................................................................................................... 
+  GET|HEAD        contact ............................................................... contact › Frontend\HomeController@contact
+  GET|HEAD        employer ....................................................................... Frontend\HomeController@employer
+  GET|HEAD        events ................................................... events.frontend.index › Frontend\EventController@index
+  GET|HEAD        events/{slug} .............................................. events.frontend.show › Frontend\EventController@show
+  POST            generators ................................... generators.store › EvdigiIna\Generator › GeneratorController@store
+  GET|HEAD        generators/create .......................... generators.create › EvdigiIna\Generator › GeneratorController@create
+  GET|HEAD        generators/get-sidebar-menus/{index} generators.get-sidebar-menus › EvdigiIna\Generator › GeneratorController@ge…
+  GET|HEAD        login ........................................... login › Laravel\Fortify › AuthenticatedSessionController@create
+  POST            login ...................................... login.store › Laravel\Fortify › AuthenticatedSessionController@store
+  POST            logout ........................................ logout › Laravel\Fortify › AuthenticatedSessionController@destroy
+  GET|HEAD        page/{slug} ......................................... universal-page.show › Frontend\UniversalPageController@show
+  GET|HEAD        partners ............................................. partners.frontend.index › Frontend\PartnerController@index
+  GET|HEAD        partners/{partner} ..................................... partners.frontend.show › Frontend\PartnerController@show
+  GET|HEAD        portals ................................................................................................. portals
+  GET|HEAD        process-samples ................................................................................................. 
+  POST            simple-generators ............... simple-generators.store › EvdigiIna\Generator › SimpleGeneratorController@store
+  GET|HEAD        simple-generators/create ...... simple-generators.create › EvdigiIna\Generator › SimpleGeneratorController@create
+  GET|HEAD        ss .............................................................................................................. 
+  GET|HEAD        two-factor-challenge ........ two-factor.login › Laravel\Fortify › TwoFactorAuthenticatedSessionController@create
+  POST            two-factor-challenge ... two-factor.login.store › Laravel\Fortify › TwoFactorAuthenticatedSessionController@store
+  GET|HEAD        up .............................................................................................................. 
+  GET|HEAD        user/confirm-password ................... password.confirm › Laravel\Fortify › ConfirmablePasswordController@show
+  POST            user/confirm-password ............ password.confirm.store › Laravel\Fortify › ConfirmablePasswordController@store
+  GET|HEAD        user/confirmed-password-status . password.confirmation › Laravel\Fortify › ConfirmedPasswordStatusController@show
+  POST            user/confirmed-two-factor-authentication two-factor.confirm › Laravel\Fortify › ConfirmedTwoFactorAuthentication…
+  PUT             user/password ................................ user-password.update › Laravel\Fortify › PasswordController@update
+  PUT             user/profile-information user-profile-information.update › Laravel\Fortify › ProfileInformationController@update
+  POST            user/two-factor-authentication .... two-factor.enable › Laravel\Fortify › TwoFactorAuthenticationController@store
+  DELETE          user/two-factor-authentication . two-factor.disable › Laravel\Fortify › TwoFactorAuthenticationController@destroy
+  GET|HEAD        user/two-factor-qr-code ................... two-factor.qr-code › Laravel\Fortify › TwoFactorQrCodeController@show
+  GET|HEAD        user/two-factor-recovery-codes ....... two-factor.recovery-codes › Laravel\Fortify › RecoveryCodeController@index
+  POST            user/two-factor-recovery-codes two-factor.regenerate-recovery-codes › Laravel\Fortify › RecoveryCodeController@s…
+  GET|HEAD        user/two-factor-secret-key .......... two-factor.secret-key › Laravel\Fortify › TwoFactorSecretKeyController@show
+  GET|HEAD        {keyword}/{slug} ................... universal-page.show-keyword › Frontend\UniversalPageController@showByKeyword
